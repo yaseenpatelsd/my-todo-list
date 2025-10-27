@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f0f4f8; text-align: center; }
+        button { padding: 10px 20px; background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #45a049; }
+    </style>
+</head>
+<body>
+    <h1>Welcome to Home Page!</h1>
+    <button id="profile-btn">View Profile</button>
+    <button id="logout-btn">Logout</button>
+
+    <script type="module">
+        const API_URL = "http://localhost:8080";
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+            window.location.href = "login.html";
+        }
+
+        document.getElementById("profile-btn").addEventListener("click", async () => {
+            try {
+                const response = await fetch(`${API_URL}/profile`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (response.ok) {
+                    const data = await response.text();
+                    alert(data);
+                } else {
+                    alert("Failed to fetch profile");
+                }
+            } catch (err) {
+                alert("Network error");
+                console.error(err);
+            }
+        });
+
+        document.getElementById("logout-btn").addEventListener("click", () => {
+            localStorage.removeItem("token");
+            window.location.href = "login.html";
+        });
+    </script>
+</body>
+</html>
